@@ -312,13 +312,14 @@
   </dialog>
 
   <!-- ============ Lightbox for certificates and photos ============ -->
-  <dialog class="modal modal--lightbox" id="lightbox" aria-label="Image viewer">
+  <dialog class="modal modal--lightbox" id="lightbox" aria-label="Image and video viewer">
     <div class="modal__panel">
       <button class="modal__close" type="button" data-close aria-label="Close image">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
       <figure class="lightbox__figure">
         <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1200" height="900">
+        <div class="lightbox__video" id="lightbox-video" hidden></div>
         <figcaption id="lightbox-caption"></figcaption>
       </figure>
       <div class="lightbox__nav">

@@ -4,7 +4,9 @@
     "view": "View design",
     "images": "images",
     "file": "Download case file",
-    "link": "View project"
+    "link": "View project",
+    "video": "Video",
+    "videos": "videos"
   },
   "items": []
 }

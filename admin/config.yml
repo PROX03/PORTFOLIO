@@ -334,6 +334,8 @@ collections:
               - { label: "'All' filter", name: all, widget: string }
               - { label: "'View design' button", name: view, widget: string }
               - { label: "Word after the image count", name: images, widget: string }
+              - { label: "Badge for one video", name: video, widget: string, required: false }
+              - { label: "Word after the video count", name: videos, widget: string, required: false }
               - { label: "Default case-file button", name: file, widget: string }
               - { label: "Default link button", name: link, widget: string }
           - label: "Designs"
@@ -346,7 +348,7 @@ collections:
               - { label: "Category", name: category, widget: string, required: false, hint: "For example: Poster, Social media, Presentation, Branding. Filter buttons appear once you use two or more categories." }
               - { label: "Year", name: year, widget: string, required: false }
               - { label: "Tools", name: tools, widget: string, required: false, hint: "For example: Canva, PowerPoint" }
-              - { label: "Cover image", name: cover, widget: image, hint: "The picture shown on the card. JPG or PNG, about 1600 px wide, under 500 KB." }
+              - { label: "Cover image", name: cover, widget: image, required: false, hint: "The picture shown on the card. JPG or PNG, about 1600 px wide, under 500 KB. For a reel you can skip this: a YouTube video brings its own thumbnail." }
               - { label: "Cover description (alt text)", name: cover_alt, widget: string, required: false, hint: "Describe the image in a few words, for screen readers." }
               - { label: "Short description", name: description, widget: text, required: false, hint: "What it was for and what you did. The card shows the first three lines; the full text shows in the viewer." }
               - label: "More images"
@@ -358,6 +360,19 @@ collections:
                 fields:
                   - { label: "Image", name: image, widget: image }
                   - { label: "Description (alt text)", name: alt, widget: string, required: false }
+                  - *visible
+              - label: "Videos and reels"
+                name: videos
+                widget: list
+                required: false
+                summary: "{{fields.caption}} {{fields.link}}"
+                hint: "Large videos (over 10 MB): upload them to YouTube (public or Unlisted), Vimeo or Google Drive, and paste the link. They play inside your portfolio."
+                fields:
+                  - { label: "Video link", name: link, widget: string, required: false, hint: "A YouTube video or Shorts link, a Vimeo link, or a Google Drive link (shared as 'Anyone with the link'). Instagram and Facebook links show a 'Watch on Instagram' button instead." }
+                  - { label: "Or upload a short clip (MP4, under 10 MB)", name: file, widget: file, required: false, hint: "Only for very short clips. Leave empty when you use a video link." }
+                  - { label: "Thumbnail image", name: poster, widget: image, required: false, hint: "Shown before the video plays. YouTube videos get one automatically; add one for Instagram, Vimeo, Drive or uploaded clips." }
+                  - { label: "Caption", name: caption, widget: string, required: false, hint: "For example: Event recap reel" }
+                  - { label: "Vertical video (reel or Short)", name: vertical, widget: boolean, default: true, required: false, hint: "Switch off for landscape (wide) videos." }
                   - *visible
               - { label: "Case file", name: file, widget: file, required: false, hint: "A PDF that explains the work: brief, process, result." }
               - { label: "Case-file button text", name: file_label, widget: string, required: false }
