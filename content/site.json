@@ -1,6 +1,6 @@
 {
   "site_title": "Md Prottoy Bhuyian | IPE Undergraduate and Campus Leader",
-  "last_updated": "2026-11-12",
+  "last_updated": "2026-12-09",
   "last_updated_label": "Last updated",
   "footer_line": "Industrial & Production Engineering undergraduate at SUST. Open to internships and campus ambassador roles.",
   "sections": {
@@ -18,6 +18,11 @@
       "nav": "Case studies",
       "title": "Case Studies",
       "intro": "Four competitions and programmes, each set out the same way: context, my role, approach, outcome and what I learned."
+    },
+    "designs": {
+      "nav": "Designs",
+      "title": "Design Work",
+      "intro": "Selected design work. Open a project to see every image and its case file."
     },
     "projects": {
       "nav": "Projects",

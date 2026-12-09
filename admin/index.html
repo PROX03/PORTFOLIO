@@ -4,13 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Site admin | Md Prottoy Bhuyian</title>
+  <title>Site editor | Md Prottoy Bhuyian</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Portfolio colours and font for the editor -->
+  <link rel="stylesheet" href="/admin/admin.css">
   <!-- Netlify Identity: handles the login, invite and password-reset pop-ups -->
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
   <!-- Decap CMS: reads /admin/config.yml and builds the editing screens -->
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <!-- Live preview: shows the real site with your unsaved changes -->
+  <script src="/admin/preview.js"></script>
 </body>
 </html>

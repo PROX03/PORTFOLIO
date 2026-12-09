@@ -5,6 +5,7 @@
       "organisation": "Programming Hero",
       "context": "Dhaka-based programming education platform.",
       "period": "",
+      "status": "Current",
       "bullets_label": "What I do",
       "bullets": [
         "Selected to represent its learning programmes at SUST.",
@@ -18,6 +19,7 @@
       "organisation": "Genius Park One Education Solution",
       "context": "Study-abroad consultancy.",
       "period": "",
+      "status": "Current",
       "bullets_label": "What I do",
       "bullets": [
         "Connect SUST students with study-abroad guidance and grow campus visibility."
@@ -25,21 +27,24 @@
       "visible": true
     },
     {
-      "bullets_label": "What I do",
-      "visible": true,
       "role": "Campus Ambassador",
       "organisation": "IEOM Society AUST Student Chapter",
-      "context": "InnovaTrix 2.0; Business Case, CAD, Start-up/idea Competition.",
+      "context": "InnovaTrix 2.0: business case, CAD and start-up/idea competitions.",
+      "period": "",
+      "status": "Current",
+      "bullets_label": "What I do",
       "bullets": [
-        "Encourage students to apply their skills in national level.",
+        "Encourage students to put their skills to work in national-level competitions.",
         "Manage registration and student outreach for national-level competitions."
-      ]
+      ],
+      "visible": true
     },
     {
       "role": "Campus Ambassador",
       "organisation": "Bangla Innovator",
       "context": "Innovation Olympiad, National Olympiad and Business Start-up Competition.",
       "period": "",
+      "status": "Current",
       "bullets_label": "What I do",
       "bullets": [
         "Manage registration and student outreach for national-level competitions."
@@ -51,6 +56,7 @@
       "organisation": "Jaatra",
       "context": "Dhaka's first transit application.",
       "period": "",
+      "status": "Current",
       "bullets_label": "What I do",
       "bullets": [
         "Lead campus representation for an early-stage start-up, owning product presentation, user adoption and go-to-market outreach at SUST.",
@@ -64,6 +70,7 @@
       "organisation": "ILC Season 2",
       "context": "",
       "period": "",
+      "status": "Past",
       "bullets_label": "What I did",
       "bullets": [
         "Led campus recruitment and designed the outreach strategy with structured delegation."

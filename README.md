@@ -62,10 +62,14 @@ browser at `/admin`. You never need to touch the code.
 How editing works: open a file, change something, click **Publish**. Netlify rebuilds the site
 in about a minute, then refresh the page to see the change.
 
+**Live preview:** while you edit, the right-hand half of the screen shows your real site with your
+unsaved changes, scrolled to the section you are editing (marked with a maroon line on the left).
+Nothing goes live until you click **Publish**. Use the eye icon to hide or show the preview.
+
 - **Hide an item** without deleting it: switch off **Visible on site**.
 - **Reorder** items: drag them by the handle on the left of each list row.
 - **Bold text**: wrap words in two asterisks, like `**TEDx SUST**`.
-- **Replace your headshot or CV**: *Hero and site settings → Profile*, upload the new file, Publish.
+- **Replace your headshot or CV**: see "Update your CV" below.
 - **Add a screenshot or file to a case study**: *Case studies* → open the case → *Screenshots* or *Downloads*.
 - Change the **Last updated** date in *Site settings* whenever you edit the site.
 
@@ -79,6 +83,47 @@ in about a minute, then refresh the page to see the change.
    The Certificates section and its menu link appear automatically once there is one item.
 
 Event photos work the same way under **Event photos**.
+
+## Add a design to Design Work
+
+The Design Work section and its menu link stay hidden until you add your first design.
+
+1. In `/admin` open **Design work, certificates and photos → Design work**.
+2. Click **Add designs**.
+3. Fill in **Title**, **Category** (for example Poster, Social media, Presentation), **Year** and,
+   if you like, **Tools** (for example Canva).
+4. **Cover image** → **Choose an image** → **Upload** → pick the file → **Choose selected**.
+   Use a JPG or PNG about 1600 px wide and under 500 KB.
+5. Write a **Short description**: what it was for and what you did.
+6. Optional: under **More images** click **Add more images** for extra pages or versions.
+7. Optional: **Case file** → upload a PDF that explains the work (brief, process, result).
+   A "Download case file" button appears on the card and in the viewer.
+8. Optional: **Link** to the full project (Behance, Canva, Google Drive), starting with https://
+9. Check the preview on the right, then click **Publish**.
+
+Filter buttons appear on the site once your designs use two or more categories.
+Drag designs in the list to change their order.
+
+## Add a file or screenshot to a case study
+
+1. Open **Roles, case studies, projects → Case studies** and expand the case.
+2. **Screenshots → Add screenshots** → upload the image and describe it in a few words.
+3. **Downloads → Add downloads** → write the button text (for example "Download slides (PDF)")
+   and upload the file.
+4. Publish. The pop-up for that case shows the screenshot and a download button.
+
+## Update your CV
+
+1. Save your new CV as a PDF. A clear name helps, for example `Prottoy_Bhuyian_CV.pdf`.
+2. In `/admin` open **Hero and site settings → Profile (hero, headshot, CV)**.
+3. Under **CV file (PDF)** click **Choose different file** → **Upload** → pick the PDF → **Choose selected**.
+4. Click **Publish**. Every Download CV button on the site (header, hero, footer) now gives the new file.
+5. After about a minute, open the site and click **Download CV** to check it is the new version.
+   If the old one still opens, refresh the page once (your browser may have kept the old copy).
+
+Your headshot is replaced the same way, in the **Headshot** field of the same file.
+When your CV changes, also check that the site still matches it: roles in *Campus Impact (roles)*,
+numbers in *Proof bar*, and the Last updated date in *Site settings*.
 
 ## Step 7: Check a contact-form submission
 
@@ -96,7 +141,7 @@ Event photos work the same way under **Event photos**.
 - **IPESPHERE "What I learned"**: three draft points for you to refine.
 - **"How I work with AI" lines** (Skills): drafted from your brief; reword them in your own voice.
 - **Role dates**: every role has an empty *Period* field you can fill in.
-- **Certificates and Event photos**: empty, so both sections are hidden until you add items.
+- **Certificates, Event photos and Design work**: empty, so these sections are hidden until you add items.
 
 ## Good to know
 

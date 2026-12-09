@@ -8,17 +8,17 @@ public_folder: "/assets/uploads"    # how the site links to them
 
 site_url: https://prottoy-bhuyian.netlify.app   # EDIT if your site name is different
 display_url: https://prottoy-bhuyian.netlify.app
-logo_url: /favicon.svg
+logo:
+  src: /favicon.svg
 show_preview_links: false
 
 editor:
-  preview: false
+  preview: true   # live preview: shows the real site with your unsaved changes
 
 collections:
   # ------------------------------------------------------------------ Start
   - name: start
     label: "1. Hero and site settings"
-    editor: { preview: false }
     files:
       - name: profile
         label: "Profile (hero, headshot, CV)"
@@ -82,6 +82,7 @@ collections:
                   - { label: "Intro line under the heading", name: intro, widget: text, required: false }
               - { <<: *section, label: "Campus Impact", name: impact }
               - { <<: *section, label: "Case Studies", name: cases }
+              - { <<: *section, label: "Design Work", name: designs }
               - { <<: *section, label: "Projects", name: projects }
               - { <<: *section, label: "Competitions", name: competitions }
               - { <<: *section, label: "Skills", name: skills }
@@ -93,7 +94,6 @@ collections:
   # ------------------------------------------------------------------ About
   - name: about_group
     label: "2. About"
-    editor: { preview: false }
     files:
       - name: about
         label: "About text and languages"
@@ -148,7 +148,6 @@ collections:
   # ------------------------------------------------------------------ Work
   - name: work
     label: "3. Roles, case studies, projects"
-    editor: { preview: false }
     files:
       - name: experience
         label: "Campus Impact (roles)"
@@ -162,7 +161,8 @@ collections:
               - { label: "Role", name: role, widget: string }
               - { label: "Organisation", name: organisation, widget: string }
               - { label: "One-line context", name: context, widget: string, required: false }
-              - { label: "Period (optional)", name: period, widget: string, required: false, hint: "For example: 2025 to present. Leave empty to show nothing." }
+              - { label: "Period", name: period, widget: string, required: false, hint: "For example: 2025 to present. Leave empty to show nothing." }
+              - { label: "Status tag", name: status, widget: select, required: false, options: ["Current", "Past"], hint: "Shown above the role title. Leave empty to show no tag." }
               - { label: "Bullets heading", name: bullets_label, widget: string, default: "What I do" }
               - label: "Bullets"
                 name: bullets
@@ -249,7 +249,7 @@ collections:
               - { label: "Title", name: title, widget: string }
               - { label: "Type and place", name: type, widget: string, required: false }
               - { label: "Description", name: description, widget: text }
-              - { label: "Link (optional)", name: link, widget: string, required: false }
+              - { label: "Link", name: link, widget: string, required: false }
               - { label: "Link text", name: link_label, widget: string, required: false }
               - *visible
 
@@ -320,9 +320,51 @@ collections:
 
   # ------------------------------------------------------------------ Media
   - name: media
-    label: "4. Certificates and photos"
-    editor: { preview: false }
+    label: "4. Design work, certificates and photos"
     files:
+      - name: designs
+        label: "Design work"
+        file: content/designs.json
+        fields:
+          - label: "Button and label text"
+            name: labels
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "'All' filter", name: all, widget: string }
+              - { label: "'View design' button", name: view, widget: string }
+              - { label: "Word after the image count", name: images, widget: string }
+              - { label: "Default case-file button", name: file, widget: string }
+              - { label: "Default link button", name: link, widget: string }
+          - label: "Designs"
+            name: items
+            widget: list
+            summary: "{{fields.title}} ({{fields.category}})"
+            hint: "Drag to reorder. The first design shows first on the site."
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Category", name: category, widget: string, required: false, hint: "For example: Poster, Social media, Presentation, Branding. Filter buttons appear once you use two or more categories." }
+              - { label: "Year", name: year, widget: string, required: false }
+              - { label: "Tools", name: tools, widget: string, required: false, hint: "For example: Canva, PowerPoint" }
+              - { label: "Cover image", name: cover, widget: image, hint: "The picture shown on the card. JPG or PNG, about 1600 px wide, under 500 KB." }
+              - { label: "Cover description (alt text)", name: cover_alt, widget: string, required: false, hint: "Describe the image in a few words, for screen readers." }
+              - { label: "Short description", name: description, widget: text, required: false, hint: "What it was for and what you did. The card shows the first three lines; the full text shows in the viewer." }
+              - label: "More images"
+                name: images
+                widget: list
+                required: false
+                summary: "{{fields.alt}}"
+                hint: "Extra pages or versions. They open in the viewer after the cover."
+                fields:
+                  - { label: "Image", name: image, widget: image }
+                  - { label: "Description (alt text)", name: alt, widget: string, required: false }
+                  - *visible
+              - { label: "Case file", name: file, widget: file, required: false, hint: "A PDF that explains the work: brief, process, result." }
+              - { label: "Case-file button text", name: file_label, widget: string, required: false }
+              - { label: "Link", name: link, widget: string, required: false, hint: "For example a Behance, Canva or Google Drive link. Must start with https://" }
+              - { label: "Link button text", name: link_label, widget: string, required: false }
+              - *visible
+
       - name: certificates
         label: "Certificates"
         file: content/certificates.json
@@ -336,7 +378,7 @@ collections:
               - { label: "Title", name: title, widget: string }
               - { label: "Issuer", name: issuer, widget: string, required: false }
               - { label: "Year", name: year, widget: string, required: false }
-              - { label: "Link (optional)", name: link, widget: string, required: false, hint: "For example a verification page. Must start with https://" }
+              - { label: "Link", name: link, widget: string, required: false, hint: "For example a verification page. Must start with https://" }
               - *visible
 
       - name: photos
@@ -352,13 +394,12 @@ collections:
               - { label: "Title", name: title, widget: string }
               - { label: "Event", name: event, widget: string, required: false }
               - { label: "Year", name: year, widget: string, required: false }
-              - { label: "Link (optional)", name: link, widget: string, required: false }
+              - { label: "Link", name: link, widget: string, required: false }
               - *visible
 
   # ------------------------------------------------------------------ Contact
   - name: contact_group
     label: "5. Contact"
-    editor: { preview: false }
     files:
       - name: contact
         label: "Contact links and form text"
