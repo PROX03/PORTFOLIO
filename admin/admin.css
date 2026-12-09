@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Admin panel theme: makes Decap CMS match the portfolio
+   (beige background, maroon accents, Open Sans, soft cards).
+   Decap names its parts with readable labels, e.g. "css-1abc-AppHeader";
+   the selectors below match those labels. "html body" raises specificity
+   above Decap's own styles, which load after this file.
+   ========================================================================== */
+@font-face {
+  font-family: "Open Sans";
+  src: url("/assets/fonts/open-sans-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+:root {
+  --maroon: #641E32;
+  --maroon-shade: #4A1525;
+  --maroon-wash: rgba(100, 30, 50, 0.08);
+  --beige: #F3E6D7;
+  --beige-tint: #FAF3EA;
+  --beige-shade: #E4D2BD;
+  --charcoal: #242126;
+  --charcoal-soft: #56505B;
+  --font: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html body { background: var(--beige); color: var(--charcoal); font-family: var(--font); }
+html body *, html body input, html body textarea, html body button, html body select { font-family: var(--font); }
+html body a { color: var(--maroon); }
+html body ::selection { background: rgba(100, 30, 50, 0.18); }
+
+/* ---------- Login page ---------- */
+html body [class*="StyledAuthenticationPage"] { background: var(--beige); }
+html body [class*="StyledAuthenticationPage"]::before {
+  content: "Md Prottoy Bhuyian\A Site editor"; white-space: pre; text-align: center; display: block; margin-bottom: 24px;
+  font: 700 28px/1.2 var(--font); color: var(--maroon); letter-spacing: -0.01em;
+}
+/* the stock Decap logo is replaced by your name above the button */
+html body [class*="PageLogoIcon"] { display: none; }
+html body [class*="LoginButton"] {
+  background: var(--maroon); color: var(--beige-tint); border-radius: 999px;
+  box-shadow: none; padding: 0 28px; height: 44px; font-weight: 600; text-transform: none;
+}
+html body [class*="LoginButton"]:hover { background: var(--maroon-shade); color: var(--beige-tint); }
+
+/* ---------- Top bar ---------- */
+html body [class*="AppHeader-css"], html body [class*="AppHeader "] {
+  background: var(--beige-tint); box-shadow: none; border-bottom: 1px solid var(--beige-shade);
+}
+html body [class*="AppHeaderButton"], html body [class*="AppHeaderNavLink"] { color: var(--charcoal); font-weight: 600; }
+html body [class*="AppHeaderButton"]:hover, html body [class*="AppHeaderNavLink"]:hover,
+html body [class*="AppHeaderNavLink"][class*="buttonActive"], html body a[class*="AppHeaderNavLink"].active { color: var(--maroon); }
+html body [class*="AppHeaderNavLink"][class*="buttonActive"] svg, html body [class*="AppHeaderNavLink"]:hover svg { color: var(--maroon); fill: var(--maroon); }
+html body [class*="AppHeaderSiteLink"], html body [class*="AppHeaderTestRepoIndicator"] { color: var(--charcoal-soft); }
+html body [class*="AppHeaderSiteLink"]:hover { color: var(--maroon); }
+html body [class*="AppHeaderQuickNewButton"] { background: var(--maroon); color: var(--beige-tint); border-radius: 999px; }
+
+/* ---------- Collections sidebar and lists ---------- */
+html body [class*="SidebarContainer"], html body [class*="CollectionTopContainer"],
+html body [class*="ListCard"][class*="card"], html body [class*="GridCard"] {
+  background: var(--beige-tint); border: 1px solid var(--beige-shade); box-shadow: none; border-radius: 14px;
+}
+html body [class*="ListCard"][class*="card"] { transition: border-color 200ms ease, transform 200ms ease; }
+html body [class*="ListCard"][class*="card"]:hover { border-color: var(--maroon); transform: translateY(-1px); }
+html body [class*="ListCardTitle"] { color: var(--charcoal); font-weight: 600; }
+html body [class*="SidebarHeading"], html body [class*="CollectionTopHeading"] { color: var(--maroon); font-weight: 700; }
+html body [class*="SidebarNavLink"] { color: var(--charcoal) !important; background: transparent !important; border-left-color: transparent !important; }
+html body [class*="SidebarNavLink"]:hover, html body a[class*="SidebarNavLink"][aria-current="page"] {
+  color: var(--maroon) !important; background: var(--maroon-wash) !important; border-left-color: var(--maroon) !important;
+}
+html body [class*="SidebarNavLink"] svg { color: currentColor; }
+html body [class*="SearchInput"] { background: var(--beige); border-radius: 999px; }
+html body [class*="ViewControlsButton"] { color: var(--charcoal-soft); }
+html body [class*="ViewControlsButton"][class*="isActive"], html body [class*="ViewControlsButton"]:hover { color: var(--maroon); }
+
+/* ---------- Editor toolbar ---------- */
+html body [class*="ToolbarContainer"] { background: var(--beige-tint); box-shadow: none; border-bottom: 1px solid var(--beige-shade); }
+html body [class*="ToolbarSection"] { border-color: var(--beige-shade); }
+html body [class*="BackCollection"] { color: var(--charcoal); }
+html body [class*="BackArrow"] { color: var(--maroon); }
+html body [class*="PublishButton"], html body [class*="ToolbarButton"][class*="PublishedButton"],
+html body [class*="StyledButtonPrimary"], html body [class*="SaveButton"] {
+  background: var(--maroon); color: var(--beige-tint); border-radius: 999px;
+}
+html body [class*="PublishButton"]:hover, html body [class*="StyledButtonPrimary"]:hover { background: var(--maroon-shade); color: var(--beige-tint); }
+html body [class*="DeleteButton"] { border-radius: 999px; }
+html body [class*="BackStatus"][class*="textBadgeSuccess"] { color: #2E6B3F; }
+html body [class*="DropdownList"], html body [class*="StyledDropdown"] { border-radius: 12px; }
+html body [class*="DropdownList"] [class*="MenuItem"]:hover, html body [class*="StyledDropdownItem"]:hover { background: var(--maroon-wash); color: var(--maroon); }
+
+/* ---------- Form fields ---------- */
+html body [class*="ControlPaneContainer"] { background: var(--beige); }
+html body [class*="ControlContainer"] { margin-bottom: 28px; }
+html body [class*="FieldLabel"] {
+  background: var(--beige-shade); color: var(--charcoal); border-radius: 8px 8px 0 0;
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px;
+}
+html body [class*="FieldLabel"][class*="labelActive"] { background: var(--maroon); color: var(--beige-tint); }
+html body [class*="ControlContainer"] input:not([type="checkbox"]):not([type="file"]),
+html body [class*="ControlContainer"] textarea,
+html body [class*="ControlContainer"] [class*="-widget"] {
+  background: #FFFFFF; border-color: var(--beige-shade); color: var(--charcoal); border-radius: 0 10px 10px 10px;
+}
+html body [class*="ControlContainer"] input:not([type="checkbox"]):focus,
+html body [class*="ControlContainer"] textarea:focus,
+html body [class*="ControlContainer"] [class*="-widget"]:focus,
+html body [class*="ControlContainer"] [class*="-widget"]:focus-within { border-color: var(--maroon); outline: none; }
+html body [class*="ControlHint"], html body [class*="ControlHint"] p { color: var(--charcoal-soft); }
+
+/* Lists of items (roles, designs, certificates…) */
+html body [class*="TopBarContainer"], html body [class*="StyledListItemTopBar"] { background: var(--beige-shade); border-radius: 8px; }
+html body [class*="ObjectWidgetTopBar"] { background: var(--beige-shade); }
+html body [class*="AddButton"], html body [class*="FileWidgetButton"]:not([class*="Remove"]), html body [class*="UploadButton"] {
+  background: var(--maroon) !important; color: var(--beige-tint) !important; border-radius: 999px; font-weight: 600;
+}
+/* Collapsed list rows: the summary line of each role, design, certificate… */
+html body [class*="NestedObjectLabel"] {
+  background: var(--beige-tint); color: var(--charcoal); border: 1px solid var(--beige-shade); border-top: 0;
+  border-radius: 0 0 10px 10px; font-weight: 600;
+}
+html body [class*="ListItem"]:hover [class*="NestedObjectLabel"] { color: var(--maroon); }
+html body [class*="AddButton"]:hover, html body [class*="FileWidgetButton"]:not([class*="Remove"]):hover { background: var(--maroon-shade); color: var(--beige-tint); }
+html body [class*="AddButton"] svg { color: var(--beige-tint); }
+html body [class*="FileWidgetButtonRemove"] { border-radius: 999px; }
+html body [class*="ExpandButton"] svg, html body [class*="DragIconContainer"] svg { color: var(--maroon); }
+
+/* Visible on site / Still learning switches */
+html body [class*="ToggleBackground"] { background: var(--beige-shade); }
+html body [class*="ToggleContainer"][aria-checked="true"] [class*="ToggleBackground"],
+html body [class*="StyledToggle"][aria-checked="true"] [class*="ToggleBackground"] { background: var(--maroon); }
+
+/* ---------- Preview pane ---------- */
+html body [class*="PreviewPaneContainer"] { background: var(--beige); }
+html body [class*="PreviewPaneFrame"] { border-radius: 14px; box-shadow: 0 1px 2px rgba(36, 33, 38, 0.06), 0 8px 24px rgba(36, 33, 38, 0.07); }
+html body [class*="EditorToggle"] svg, html body [class*="RefreshPreviewButton"] svg { color: var(--maroon); }
+html body [class*="PreviewButtonContainer"], html body [class*="PreviewButtonContainer"] a,
+html body [class*="RefreshPreviewButton"], html body [class*="PreviewLink"] { color: var(--maroon); }
+
+/* ---------- Media library ---------- */
+html body [class*="StyledModal"] { background: var(--beige-tint); border-radius: 18px; }
+html body [class*="StyledFileGridItemContainer"] { border-radius: 12px; }

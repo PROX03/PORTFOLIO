@@ -9,9 +9,13 @@
   'use strict';
 
   var FILES = ['site', 'profile', 'proof', 'about', 'research', 'education', 'experience',
-    'case-studies', 'projects', 'competitions', 'skills', 'extracurricular',
+    'case-studies', 'designs', 'projects', 'competitions', 'skills', 'extracurricular',
     'certificates', 'photos', 'contact'];
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Preview mode: the admin panel shows this page in a frame (/?preview=1) and sends
+     unsaved edits to it, so you see each change in its real place before publishing. */
+  var previewMode = /[?&]preview=1\b/.test(location.search) && window.parent !== window;
+  var reduceMotion = previewMode || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var data = {};
 
   /* Netlify Identity sends invite and password-reset links to the home page.
@@ -63,6 +67,7 @@
   /** Allow only safe link targets coming from content files. */
   function safeUrl(url) {
     url = String(url || '').trim();
+    if (previewMode && /^blob:/i.test(url)) return url; // fresh uploads in the admin preview
     return /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(url) ? url : '';
   }
   function isExternal(url) { return /^https?:\/\//i.test(url); }
@@ -142,11 +147,11 @@
       var value = p[node.getAttribute('data-f').split('.')[1]];
       if (value) node.textContent = value;
     });
-    if (shown(p.status).length) {
-      fill($('#hero-status'), shown(p.status).map(function (s) {
-        return el('li', { class: 'chip chip--status', text: s });
-      }));
-    }
+    var status = shown(p.status);
+    $('#hero-status').hidden = !status.length;
+    fill($('#hero-status'), status.map(function (s) {
+      return el('li', { class: 'status__item', text: s });
+    }));
     var photo = $('#hero-photo');
     if (safeUrl(p.headshot) && photo.getAttribute('src') !== p.headshot) photo.src = p.headshot;
     if (p.headshot_alt) photo.alt = p.headshot_alt;
@@ -206,14 +211,22 @@
   }
 
   function renderExperience() {
-    fill($('#impact-list'), shown(data.experience.items).map(function (x) {
-      return el('li', {}, [el('article', { class: 'card' }, [
-        el('h3', { text: x.role }),
-        el('p', { class: 'card__org', text: x.organisation }),
-        el('p', { class: 'card__meta', text: [x.context, x.period].filter(Boolean).join(' ') }),
-        shown(x.bullets).length ? el('p', { class: 'eyebrow', text: x.bullets_label || 'What I do' }) : null,
-        el('ul', { class: 'bullets' }, shown(x.bullets).map(function (b) { return el('li', { rich: b }); }))
-      ])]);
+    fill($('#impact-list'), shown(data.experience.items).map(function (x, i) {
+      var number = (i < 9 ? '0' : '') + (i + 1);
+      var bullets = shown(x.bullets);
+      return el('li', { class: 'role' }, [
+        el('span', { class: 'role__num', 'aria-hidden': 'true', text: number }),
+        el('div', { class: 'role__head' }, [
+          x.status ? el('span', { class: 'role__status' + (/past|former/i.test(x.status) ? ' is-past' : ''), text: x.status }) : null,
+          el('h3', { class: 'role__title', text: x.role }),
+          el('p', { class: 'role__org', text: x.organisation }),
+          (x.context || x.period) ? el('p', { class: 'role__context', text: [x.context, x.period].filter(Boolean).join(' · ') }) : null
+        ]),
+        bullets.length ? el('div', { class: 'role__body' }, [
+          el('p', { class: 'eyebrow', text: x.bullets_label || 'What I do' }),
+          el('ul', { class: 'bullets' }, bullets.map(function (b) { return el('li', { rich: b }); }))
+        ]) : null
+      ]);
     }));
   }
 
@@ -304,13 +317,84 @@
     var items = shown(data[key].items).filter(function (i) { return safeUrl(i.image); });
     var section = $('#' + key), navItem = $('[data-nav="' + key + '"]').parentNode;
     section.hidden = navItem.hidden = !items.length; // hide grid and nav link while empty
-    fill($('#' + key + '-list'), items.map(function (item, index) {
-      var meta = [item[subKey], item.year].filter(Boolean).join(' · ');
-      var button = el('button', { class: 'gallery__btn', type: 'button', 'aria-label': 'View larger: ' + item.title }, [
-        el('img', { src: item.image, alt: [item.title, item[subKey]].filter(Boolean).join(', '), width: 640, height: 480, loading: 'lazy', decoding: 'async' })
+    var entries = items.map(function (item) {
+      return {
+        image: item.image, title: item.title,
+        alt: [item.title, item[subKey]].filter(Boolean).join(', '),
+        meta: [item[subKey], item.year].filter(Boolean).join(' · '),
+        link: item.link, link_label: item.link_label
+      };
+    });
+    fill($('#' + key + '-list'), entries.map(function (entry, index) {
+      var button = el('button', { class: 'gallery__btn', type: 'button', 'aria-label': 'View larger: ' + entry.title }, [
+        el('img', { src: entry.image, alt: entry.alt, width: 640, height: 480, loading: 'lazy', decoding: 'async' })
       ]);
-      button.addEventListener('click', function () { openLightbox(items, index, subKey); });
-      return el('li', {}, [button, el('p', { class: 'gallery__title', text: item.title }), meta ? el('p', { class: 'gallery__meta', text: meta }) : null]);
+      button.addEventListener('click', function () { openLightbox(entries, index); });
+      return el('li', {}, [button, el('p', { class: 'gallery__title', text: entry.title }), entry.meta ? el('p', { class: 'gallery__meta', text: entry.meta }) : null]);
+    }));
+  }
+
+  /* ---------- Design Work: cover grid, category filters, full gallery in the lightbox ---------- */
+  var designFilter = 'all';
+
+  /** Every picture of one design (cover first), each carrying the design's details for the lightbox. */
+  function designEntries(item, labels) {
+    var pictures = [];
+    if (safeUrl(item.cover)) pictures.push({ image: item.cover, alt: item.cover_alt });
+    shown(item.images).forEach(function (pic) { if (safeUrl(pic.image)) pictures.push({ image: pic.image, alt: pic.alt }); });
+    return pictures.map(function (pic) {
+      return {
+        image: pic.image, alt: pic.alt || item.title, title: item.title,
+        meta: [item.category, item.tools, item.year].filter(Boolean).join(' · '),
+        text: item.description,
+        file: item.file, file_label: item.file_label || labels.file || 'Download case file',
+        link: item.link, link_label: item.link_label || labels.link || 'View project'
+      };
+    });
+  }
+
+  function renderDesigns() {
+    var d = data.designs || {}, labels = d.labels || {};
+    var items = shown(d.items).filter(function (item) { return designEntries(item, labels).length; });
+    var navItem = $('[data-nav="designs"]').parentNode;
+    $('#designs').hidden = navItem.hidden = !items.length;
+
+    // Category filter buttons appear once there are two or more categories
+    var categories = [];
+    items.forEach(function (item) { if (item.category && categories.indexOf(item.category) === -1) categories.push(item.category); });
+    if (designFilter !== 'all' && categories.indexOf(designFilter) === -1) designFilter = 'all';
+    var filters = $('#designs-filters');
+    filters.hidden = categories.length < 2;
+    fill(filters, ['all'].concat(categories).map(function (cat) {
+      var button = el('button', { class: 'filter', type: 'button', 'aria-pressed': String(cat === designFilter), text: cat === 'all' ? (labels.all || 'All') : cat });
+      button.addEventListener('click', function () { designFilter = cat; renderDesigns(); });
+      return button;
+    }));
+
+    fill($('#designs-list'), items.filter(function (item) {
+      return designFilter === 'all' || item.category === designFilter;
+    }).map(function (item) {
+      var entries = designEntries(item, labels), first = entries[0], file = safeUrl(item.file);
+      var open = function () { openLightbox(entries, 0); };
+      var media = el('button', { class: 'design__media', type: 'button', 'aria-label': (labels.view || 'View design') + ': ' + item.title }, [
+        el('img', { src: first.image, alt: first.alt, width: 800, height: 600, loading: 'lazy', decoding: 'async' }),
+        entries.length > 1 ? el('span', { class: 'design__count', text: entries.length + ' ' + (labels.images || 'images') }) : null
+      ]);
+      var view = el('button', { class: 'link-btn', type: 'button' }, [labels.view || 'View design', el('span', { class: 'visually-hidden', text: ': ' + item.title }), icon('arrow')]);
+      media.addEventListener('click', open);
+      view.addEventListener('click', open);
+      return el('li', { class: 'design' }, [
+        media,
+        el('div', { class: 'design__body' }, [
+          first.meta ? el('p', { class: 'design__meta', text: first.meta }) : null,
+          el('h3', { text: item.title }),
+          item.description ? el('p', { class: 'design__text', rich: item.description }) : null,
+          el('p', { class: 'design__links' }, [
+            view,
+            file ? el('a', { href: file, download: true }, [icon('download'), item.file_label || labels.file || 'Download case file']) : null
+          ])
+        ])
+      ]);
     }));
   }
 
@@ -426,28 +510,33 @@
     syncCaseToHash();
   }
 
-  /* ---------- Lightbox ---------- */
-  var lb = { items: [], index: 0, sub: 'issuer' };
+  /* ---------- Lightbox: certificates, photos and design galleries ---------- */
+  var lb = { items: [], index: 0 };
 
   function drawLightbox() {
-    var item = lb.items[lb.index], url = safeUrl(item.link);
+    var item = lb.items[lb.index], url = safeUrl(item.link), file = safeUrl(item.file);
     var img = $('#lightbox-img');
     img.src = item.image;
-    img.alt = [item.title, item[lb.sub]].filter(Boolean).join(', ');
+    img.alt = item.alt || item.title || '';
     fill($('#lightbox-caption'), [
       el('strong', { text: item.title }),
-      el('span', { text: [item[lb.sub], item.year].filter(Boolean).join(' · ') }),
-      url ? link({ href: url }, [item.link_label || 'Open link']) : null
+      item.meta ? el('span', { text: item.meta }) : null,
+      item.text ? el('p', { class: 'lightbox__text', rich: item.text }) : null,
+      (file || url) ? el('div', { class: 'lightbox__actions' }, [
+        file ? el('a', { class: 'btn btn--primary btn--small', href: file, download: true }, [icon('download'), item.file_label || 'Download']) : null,
+        url ? link({ class: 'btn btn--outline btn--small', href: url }, [icon('external'), item.link_label || 'Open link']) : null
+      ]) : null
     ]);
     var many = lb.items.length > 1;
     $('#lightbox-prev').hidden = $('#lightbox-next').hidden = !many;
+    $('#lightbox-count').textContent = many ? (lb.index + 1) + ' / ' + lb.items.length : '';
   }
   function stepLightbox(delta) {
     lb.index = (lb.index + delta + lb.items.length) % lb.items.length;
     drawLightbox();
   }
-  function openLightbox(items, index, sub) {
-    lb = { items: items, index: index, sub: sub };
+  function openLightbox(items, index) {
+    lb = { items: items, index: index };
     drawLightbox();
     showDialog(lightbox);
   }
@@ -507,7 +596,7 @@
   function initMotion() {
     if (reduceMotion || !('IntersectionObserver' in window)) return;
 
-    var targets = $$('.section__head, .card, .rows > li, .skills > div, .prose, .gallery > li, .form, .contact__direct, #about-education, #about-languages, .research .block-title');
+    var targets = $$('.section__head, .card, .rows > li, .role, .design, .skills > div, .prose, .gallery > li, .form, .contact__direct, #about-education, #about-languages, .research .block-title');
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
@@ -519,6 +608,9 @@
       // leave anything already on screen alone, so nothing flashes on load
       if (node.getBoundingClientRect().top < window.innerHeight) return;
       node.classList.add('reveal');
+      // items in the same list arrive one after another, never more than 0.3s apart
+      var index = Array.prototype.indexOf.call(node.parentNode.children, node);
+      node.style.transitionDelay = Math.min(index % 4, 3) * 90 + 'ms';
       observer.observe(node);
     });
 
@@ -569,16 +661,50 @@
   initForm();
   initLightbox();
 
-  Promise.all(FILES.map(load)).then(function () {
+  function renderAll() {
     [renderSite, renderProfile, renderProof, renderAbout, renderExperience, renderCases,
-      renderProjects, renderCompetitions, renderSkills, renderExtra, renderContact,
+      renderDesigns, renderProjects, renderCompetitions, renderSkills, renderExtra, renderContact,
       function () { renderGallery('certificates', 'issuer'); },
       function () { renderGallery('photos', 'event'); }
     ].forEach(function (render) {
       try { render(); } catch (error) { console.error(error); } // one bad file must not blank the page
     });
+  }
+
+  /* ---------- Admin live preview ---------- */
+  var drafts = {}, loaded = false, lastFocus = null, pendingSection = null;
+
+  /** Scroll to the section being edited (once per section) and mark it. */
+  function focusSection(id) {
+    var target = id && document.getElementById(id);
+    $$('.is-preview-focus').forEach(function (n) { n.classList.remove('is-preview-focus'); });
+    // a section with no items yet is hidden: wait at the top until the first item makes it appear
+    if (!target || target.hidden) { target = document.getElementById('top'); id = null; }
+    else if (id !== 'top') target.classList.add('is-preview-focus');
+    if (lastFocus !== id) { lastFocus = id; target.scrollIntoView({ block: 'start' }); }
+  }
+
+  if (previewMode) {
+    document.documentElement.classList.add('is-preview');
+    window.addEventListener('message', function (event) {
+      var msg = event.data;
+      if (event.origin !== location.origin || !msg || msg.type !== 'portfolio-preview' || FILES.indexOf(msg.file) === -1) return;
+      drafts[msg.file] = msg.data || {};
+      pendingSection = msg.section;
+      if (!loaded) return; // applied once the published content has loaded
+      data[msg.file] = drafts[msg.file];
+      renderAll();
+      focusSection(msg.section);
+    });
+  }
+
+  Promise.all(FILES.map(load)).then(function () {
+    Object.keys(drafts).forEach(function (file) { data[file] = drafts[file]; });
+    loaded = true;
+    renderAll();
     initDialogs();
     initMotion();
+    if (previewMode && pendingSection) focusSection(pendingSection);
     // if the page was opened on a section link, re-align once content has filled in
     if (location.hash && !/^#case-/.test(location.hash)) {
       var target = document.getElementById(location.hash.slice(1));

@@ -32,8 +32,7 @@
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
-  <link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/main.js" defer></script>
 
@@ -70,6 +69,7 @@
           <li><a href="#about" data-nav="about">About</a></li>
           <li><a href="#impact" data-nav="impact">Impact</a></li>
           <li><a href="#cases" data-nav="cases">Case studies</a></li>
+          <li hidden><a href="#designs" data-nav="designs">Designs</a></li>
           <li><a href="#projects" data-nav="projects">Projects</a></li>
           <li><a href="#competitions" data-nav="competitions">Competitions</a></li>
           <li><a href="#skills" data-nav="skills">Skills</a></li>
@@ -96,14 +96,14 @@
     <!-- ============ 3.1 Hero (hard-coded so it shows instantly) ============ -->
     <section class="hero" id="top" aria-labelledby="hero-name">
       <div class="container hero__grid">
-        <h1 class="hero__name" id="hero-name" data-f="profile.name">Md Prottoy Bhuyian</h1>
+        <h1 class="hero__name" id="hero-name" data-f="profile.name">MD PROTTOY BHUYIAN</h1>
         <div class="hero__photo">
           <img id="hero-photo" src="/assets/img/headshot.jpg" width="640" height="777" alt="Portrait of Md Prottoy Bhuyian in a maroon suit" fetchpriority="high" decoding="async">
         </div>
         <div class="hero__body">
           <p class="hero__headline" data-f="profile.headline">Industrial &amp; Production Engineering Undergraduate | Campus Leader</p>
-          <ul class="chips" id="hero-status" aria-label="Availability">
-            <li class="chip chip--status">Open to internships and campus ambassador roles</li>
+          <ul class="status" id="hero-status" aria-label="Availability">
+            <li class="status__item">Open to internships and campus ambassador roles</li>
           </ul>
           <p class="hero__summary" data-f="profile.summary">IPE student at SUST who leads campus outreach for start-ups, education programmes and competitions, building toward a career in supply chain, operations and AI-enabled work in FMCG.</p>
           <div class="hero__actions">
@@ -119,10 +119,10 @@
           </div>
         </div>
         <ul class="proof" id="proof" aria-label="Key facts">
-          <li class="proof__item"><span class="proof__value">5</span><span class="proof__label">campus ambassador and representative roles</span></li>
+          <li class="proof__item"><span class="proof__value">6</span><span class="proof__label">campus ambassador and representative roles</span></li>
           <li class="proof__item"><span class="proof__value">1st</span><span class="proof__label">Runner-Up, ExcelMania 1.0</span></li>
           <li class="proof__item"><span class="proof__value">2</span><span class="proof__label">business-case teams led</span></li>
-          <li class="proof__item"><span class="proof__value">4</span><span class="proof__label">event management experiences: TEDx SUST, IPESPHERE 2, sports events, skill workshops</span></li>
+          <li class="proof__item"><span class="proof__value">8</span><span class="proof__label">event management experiences: TEDx SUST, IPESPHERE 2, sports events, skill workshops</span></li>
         </ul>
       </div>
     </section>
@@ -155,7 +155,7 @@
           <h2 id="impact-title" data-title="impact">Campus Impact</h2>
           <p class="section__intro" data-intro="impact" hidden></p>
         </header>
-        <ol class="timeline" id="impact-list"></ol>
+        <ol class="roles" id="impact-list"></ol>
       </div>
     </section>
 
@@ -167,6 +167,18 @@
           <p class="section__intro" data-intro="cases" hidden></p>
         </header>
         <div class="grid grid--2" id="cases-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ Design Work (hidden until an item is added in /admin) ============ -->
+    <section class="section" id="designs" aria-labelledby="designs-title" hidden>
+      <div class="container">
+        <header class="section__head">
+          <h2 id="designs-title" data-title="designs">Design Work</h2>
+          <p class="section__intro" data-intro="designs" hidden></p>
+        </header>
+        <div class="filters" id="designs-filters" role="group" aria-label="Filter designs by category" hidden></div>
+        <ul class="designs" id="designs-list"></ul>
       </div>
     </section>
 
@@ -275,7 +287,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div>
-        <p class="footer__name" data-f="profile.name">Md Prottoy Bhuyian</p>
+        <p class="footer__name" data-f="profile.name">MD PROTTOY BHUYIAN</p>
         <p class="footer__line" id="footer-line">Industrial &amp; Production Engineering undergraduate at SUST. Open to internships and campus ambassador roles.</p>
       </div>
       <div class="footer__actions">
@@ -312,6 +324,7 @@
       <div class="lightbox__nav">
         <button class="btn btn--outline btn--small" type="button" id="lightbox-prev">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Previous</button>
+        <p class="lightbox__count" id="lightbox-count" aria-live="polite"></p>
         <button class="btn btn--outline btn--small" type="button" id="lightbox-next">Next
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
