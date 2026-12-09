@@ -96,6 +96,7 @@
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
     arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    play: '<polygon points="6 3 20 12 6 21 6 3"/>',
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
   };
   function icon(name) {
@@ -337,20 +338,56 @@
   /* ---------- Design Work: cover grid, category filters, full gallery in the lightbox ---------- */
   var designFilter = 'all';
 
-  /** Every picture of one design (cover first), each carrying the design's details for the lightbox. */
+  /**
+   * Work out how to play a video link. YouTube (videos and Shorts), Vimeo and Google Drive
+   * play inside the page; any other link (Instagram, Facebook…) opens on its own site.
+   */
+  function videoSource(url) {
+    url = safeUrl(url);
+    if (!url) return null;
+    var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(url);
+    if (m) return { embed: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0&playsinline=1', poster: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg', site: 'YouTube' };
+    m = /vimeo\.com\/(?:video\/)?(\d+)/i.exec(url);
+    if (m) return { embed: 'https://player.vimeo.com/video/' + m[1] + '?dnt=1', site: 'Vimeo' };
+    m = /drive\.google\.com\/file\/d\/([\w-]+)/i.exec(url);
+    if (m) return { embed: 'https://drive.google.com/file/d/' + m[1] + '/preview', site: 'Google Drive' };
+    var host = /^https?:\/\/(?:www\.)?([^\/]+)/i.exec(url);
+    var name = host ? host[1].replace(/\.(com|net|org)$/i, '') : '';
+    return { external: url, site: name ? name.charAt(0).toUpperCase() + name.slice(1) : '' };
+  }
+
+  /** Everything one design shows in the viewer: cover, then videos, then more images. */
   function designEntries(item, labels) {
-    var pictures = [];
-    if (safeUrl(item.cover)) pictures.push({ image: item.cover, alt: item.cover_alt });
-    shown(item.images).forEach(function (pic) { if (safeUrl(pic.image)) pictures.push({ image: pic.image, alt: pic.alt }); });
-    return pictures.map(function (pic) {
-      return {
-        image: pic.image, alt: pic.alt || item.title, title: item.title,
-        meta: [item.category, item.tools, item.year].filter(Boolean).join(' · '),
-        text: item.description,
-        file: item.file, file_label: item.file_label || labels.file || 'Download case file',
-        link: item.link, link_label: item.link_label || labels.link || 'View project'
-      };
+    var shared = {
+      title: item.title,
+      meta: [item.category, item.tools, item.year].filter(Boolean).join(' · '),
+      text: item.description,
+      file: item.file, file_label: item.file_label || labels.file || 'Download case file',
+      link: item.link, link_label: item.link_label || labels.link || 'View project'
+    };
+    var entries = [];
+    function add(extra) {
+      var entry = {};
+      Object.keys(shared).forEach(function (k) { entry[k] = shared[k]; });
+      Object.keys(extra).forEach(function (k) { entry[k] = extra[k]; });
+      entries.push(entry);
+    }
+    if (safeUrl(item.cover)) add({ kind: 'image', image: item.cover, alt: item.cover_alt || item.title });
+    shown(item.videos).forEach(function (v) {
+      var source = videoSource(v.link), file = safeUrl(v.file);
+      if (!source && !file) return;
+      var poster = safeUrl(v.poster) || (source && source.poster) || '';
+      add({
+        kind: 'video', vertical: v.vertical !== false,
+        embed: source && source.embed, external: source && source.external, site: source && source.site,
+        video: file, poster: poster, image: poster,
+        alt: v.caption || item.title, caption: v.caption
+      });
     });
+    shown(item.images).forEach(function (pic) {
+      if (safeUrl(pic.image)) add({ kind: 'image', image: pic.image, alt: pic.alt || item.title });
+    });
+    return entries;
   }
 
   function renderDesigns() {
@@ -376,9 +413,16 @@
     }).map(function (item) {
       var entries = designEntries(item, labels), first = entries[0], file = safeUrl(item.file);
       var open = function () { openLightbox(entries, 0); };
+      var videos = entries.filter(function (e) { return e.kind === 'video'; }).length;
+      var badge = videos
+        ? el('span', { class: 'design__count' }, [icon('play'), videos > 1 ? videos + ' ' + (labels.videos || 'videos') : (labels.video || 'Video')])
+        : (entries.length > 1 ? el('span', { class: 'design__count', text: entries.length + ' ' + (labels.images || 'images') }) : null);
       var media = el('button', { class: 'design__media', type: 'button', 'aria-label': (labels.view || 'View design') + ': ' + item.title }, [
-        el('img', { src: first.image, alt: first.alt, width: 800, height: 600, loading: 'lazy', decoding: 'async' }),
-        entries.length > 1 ? el('span', { class: 'design__count', text: entries.length + ' ' + (labels.images || 'images') }) : null
+        first.image
+          ? el('img', { src: first.image, alt: first.alt, width: 800, height: 600, loading: 'lazy', decoding: 'async' })
+          : el('span', { class: 'design__placeholder' }, [icon('play')]),
+        first.kind === 'video' && first.image ? el('span', { class: 'design__play', 'aria-hidden': 'true' }, [icon('play')]) : null,
+        badge
       ]);
       var view = el('button', { class: 'link-btn', type: 'button' }, [labels.view || 'View design', el('span', { class: 'visually-hidden', text: ': ' + item.title }), icon('arrow')]);
       media.addEventListener('click', open);
@@ -491,6 +535,7 @@
       });
       dialog.addEventListener('close', function () {
         document.documentElement.classList.remove('is-locked');
+        if (dialog === lightbox) stopVideo();
       });
       // keep Tab inside the open panel (wrap from last control to first and back)
       dialog.addEventListener('keydown', function (event) {
@@ -513,14 +558,39 @@
   /* ---------- Lightbox: certificates, photos and design galleries ---------- */
   var lb = { items: [], index: 0 };
 
+  /** Empty the video area, which also stops any video that is playing. */
+  function stopVideo() {
+    var box = $('#lightbox-video');
+    box.textContent = '';
+    box.hidden = true;
+  }
+
   function drawLightbox() {
     var item = lb.items[lb.index], url = safeUrl(item.link), file = safeUrl(item.file);
-    var img = $('#lightbox-img');
-    img.src = item.image;
-    img.alt = item.alt || item.title || '';
+    var img = $('#lightbox-img'), box = $('#lightbox-video');
+    stopVideo();
+    var playsHere = item.kind === 'video' && (item.embed || item.video);
+    img.hidden = !!playsHere || (item.kind === 'video' && !item.image);
+    if (!img.hidden) { img.src = item.image; img.alt = item.alt || item.title || ''; }
+    if (playsHere) {
+      box.className = 'lightbox__video' + (item.vertical ? ' is-vertical' : '');
+      box.appendChild(item.embed
+        ? el('iframe', {
+          src: item.embed, title: 'Video: ' + (item.caption || item.title),
+          allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen',
+          allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin'
+        })
+        : el('video', { src: item.video, poster: item.poster || null, controls: true, playsinline: true, preload: 'metadata' }));
+      box.hidden = false;
+    }
+    var external = item.kind === 'video' && safeUrl(item.external);
     fill($('#lightbox-caption'), [
       el('strong', { text: item.title }),
       item.meta ? el('span', { text: item.meta }) : null,
+      item.caption ? el('span', { text: item.caption }) : null,
+      external ? el('div', { class: 'lightbox__actions' }, [
+        link({ class: 'btn btn--primary btn--small', href: external }, [icon('play'), 'Watch' + (item.site ? ' on ' + item.site : ' video')])
+      ]) : null,
       item.text ? el('p', { class: 'lightbox__text', rich: item.text }) : null,
       (file || url) ? el('div', { class: 'lightbox__actions' }, [
         file ? el('a', { class: 'btn btn--primary btn--small', href: file, download: true }, [icon('download'), item.file_label || 'Download']) : null,

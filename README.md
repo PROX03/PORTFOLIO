@@ -104,6 +104,26 @@ The Design Work section and its menu link stay hidden until you add your first d
 Filter buttons appear on the site once your designs use two or more categories.
 Drag designs in the list to change their order.
 
+## Add videos and reels to a design
+
+Do not upload big videos (anything over about 10 MB) to the site itself: GitHub refuses single files
+over 100 MB, and large videos would use up the site's free bandwidth. Put them on a video site instead,
+and paste the link. They still play inside your portfolio.
+
+1. Upload the video to **YouTube** (as a Short or a normal video). Set it to **Public** or **Unlisted**
+   (Unlisted means only people with the link can find it). Copy the link from **Share**.
+   Vimeo links and Google Drive links (shared as "Anyone with the link") work too.
+2. In `/admin` open **Design work**, open or add the design, and scroll to **Videos and reels**.
+3. Click **Add videos and reels**, paste the link into **Video link**, and write a **Caption**.
+4. Leave **Vertical video (reel or Short)** on for reels; switch it off for wide videos.
+5. Publish. The card shows a play button; clicking it plays the video in the viewer.
+
+- YouTube videos bring their own thumbnail. For Vimeo, Drive or Instagram, add a **Thumbnail image**.
+- **Instagram or Facebook reels** cannot play inside other sites. Paste the link anyway and add a
+  thumbnail: the viewer shows the picture with a **Watch on Instagram** button.
+- A very short MP4 (under 10 MB) can be uploaded directly in **Or upload a short clip**.
+- A design can be video only: the cover image is optional.
+
 ## Add a file or screenshot to a case study
 
 1. Open **Roles, case studies, projects → Case studies** and expand the case.
