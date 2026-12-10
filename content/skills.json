@@ -132,7 +132,8 @@
         {
           "name": "MS Word",
           "learning": false,
-          "visible": true
+          "visible": true,
+          "files": []
         },
         {
           "name": "Google Workspace",
