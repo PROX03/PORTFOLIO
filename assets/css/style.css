@@ -289,8 +289,11 @@ main:focus { outline: none; }
 .role__status.is-past { color: var(--c-muted); }
 .role__title { font-size: var(--fs-lg); }
 .role__org { font-weight: 600; margin: var(--sp-1) 0 0; }
-.role__dates { display: flex; align-items: flex-start; gap: var(--sp-2); margin: var(--sp-1) 0 0; color: var(--c-brand); font-size: var(--fs-sm); font-weight: 600; }
-.role__dates .icon { width: 0.95em; height: 0.95em; margin-top: 0.25em; }
+.role__meta { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin: var(--sp-1) 0 0; font-size: var(--fs-sm); }
+.role__dates, .role__place { display: inline-flex; align-items: flex-start; gap: var(--sp-2); }
+.role__dates { color: var(--c-brand); font-weight: 600; }
+.role__place { color: var(--c-muted); }
+.role__dates .icon, .role__place .icon { width: 0.95em; height: 0.95em; margin-top: 0.25em; flex: none; }
 .role__context { color: var(--c-muted); font-size: var(--fs-sm); margin: var(--sp-1) 0 0; }
 .role__body { grid-column: 2; }
 .role__body .eyebrow { margin-bottom: var(--sp-2); }
@@ -348,10 +351,26 @@ main:focus { outline: none; }
 .interests { margin: var(--sp-5) 0 0; color: var(--c-muted); }
 .interests strong { color: var(--c-text); }
 
-/* Skills */
-.skills { display: grid; gap: var(--sp-5); }
-.skills h3 { font-size: var(--fs-md); margin-bottom: var(--sp-3); }
-@media (min-width: 720px) { .skills { grid-template-columns: repeat(2, 1fr); gap: var(--sp-6); } }
+/* Skills: one card per group, chips, and work-sample buttons under a skill */
+.skills { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; }
+.skill-group { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius); padding: var(--sp-5); transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.skill-group:hover { border-color: var(--c-brand); box-shadow: var(--shadow); }
+.skill-group__head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.skill-group__head h3 { font-size: var(--fs-md); }
+.skill-group__icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-sm); background: var(--c-brand); color: var(--c-on-brand); font-size: 1.15rem; }
+.skill-group__count { color: var(--c-muted); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+.chip--files { border-color: var(--c-brand); }
+.chip--files .icon { width: 0.9em; height: 0.9em; color: var(--c-brand); }
+.skill-files { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--c-border); display: grid; gap: var(--sp-3); }
+.skill-files .eyebrow { margin: 0; }
+.skill-files__name { margin: 0 0 var(--sp-2); font-weight: 600; font-size: var(--fs-sm); }
+
+/* File buttons (skills and projects): one per file or link */
+.file-btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.project .file-btns { margin-top: var(--sp-4); }
+.file-btn { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 2.25rem; padding: 0.35rem 0.85rem; border: 1px solid var(--c-brand); border-radius: var(--radius-pill); background: transparent; color: var(--c-brand); font: 600 var(--fs-xs)/1.3 var(--font-sans); text-decoration: none; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.file-btn:hover { background: var(--c-brand); color: var(--c-on-brand); }
+.file-btn .icon { width: 1em; height: 1em; }
 .ai { margin-top: var(--sp-7); }
 .ai h3 { margin-bottom: var(--sp-4); }
 .ai__note { color: var(--c-muted); margin: var(--sp-4) 0; }
@@ -468,6 +487,7 @@ main:focus { outline: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
   .progress { display: none; }
+  .skill-group:hover { box-shadow: none; }
   .card--hover:hover, .gallery__btn:hover, .contact__links a:hover, .btn:active, .design:hover .design__media img { transform: none; }
 }
 

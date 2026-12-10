@@ -134,6 +134,28 @@ and paste the link. They still play inside your portfolio.
    the site shows "March 2024 – August 2024 · 6 months".
 5. Publish. Dates appear under the organisation name; a role without a start year shows no dates.
 
+## Add a location to a role
+
+Open the role in **Campus Impact (roles)** and type it in **Location**, for example "SUST, Sylhet",
+"Remote" or "Dhaka (hybrid)". It shows next to the dates with a pin icon.
+
+## Show your work under a skill or a project (file buttons)
+
+Every file or link you add becomes one button. With no files, no button shows.
+
+1. Skills: open **Roles, case studies, projects → Skills**, open the group (for example
+   *Data & Analytics*), then the skill (for example *MS Excel*).
+   Projects: open **Projects**, then the project.
+2. Under **Files and links** click **Add files and links**.
+3. Type the **Button text**, for example "View sales dashboard".
+4. Either upload a **File** (image, PDF, Excel…, under 10 MB) or paste **Or a link**
+   (Power BI, Tableau, Google Drive, GitHub).
+5. Add as many as you like: one button each. Publish.
+
+What a click does: an **image** opens in the site's viewer; a **PDF** or a **link** opens in a new tab;
+an **Excel, Word, PowerPoint or other file** downloads. On a skill, the buttons appear under
+"Work samples" in that skill's card, and the skill's chip gets a small document icon.
+
 ## Add logos to your Campus Impact roles
 
 1. Save each organisation's logo as a **square PNG**, about 200 x 200 px, ideally with a transparent

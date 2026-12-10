@@ -1,8 +1,10 @@
 {
   "learning_label": "learning",
+  "files_label": "Work samples",
   "groups": [
     {
       "title": "Leadership & Outreach",
+      "icon": "users",
       "items": [
         {
           "name": "Team leadership",
@@ -39,6 +41,7 @@
     },
     {
       "title": "Workshops & Presentation",
+      "icon": "presentation",
       "items": [
         {
           "name": "Presentation skills",
@@ -70,6 +73,7 @@
     },
     {
       "title": "Data & Analytics",
+      "icon": "chart",
       "items": [
         {
           "name": "MS Excel",
@@ -96,6 +100,7 @@
     },
     {
       "title": "Operations & Engineering",
+      "icon": "cog",
       "items": [
         {
           "name": "AutoCAD",
@@ -117,6 +122,7 @@
     },
     {
       "title": "AI & Productivity",
+      "icon": "sparkles",
       "items": [
         {
           "name": "ChatGPT and Gemini for research, drafting and analysis",

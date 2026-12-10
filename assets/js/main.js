@@ -98,6 +98,14 @@
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
     play: '<polygon points="6 3 20 12 6 21 6 3"/>',
     calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+    file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+    image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    presentation: '<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>',
+    chart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+    cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="m4.93 4.93 2.12 2.12"/><path d="m16.95 16.95 2.12 2.12"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="m4.93 19.07 2.12-2.12"/><path d="m16.95 7.05 2.12-2.12"/>',
+    sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>',
+    layers: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
   };
   function icon(name) {
@@ -258,7 +266,10 @@
             x.status ? el('span', { class: 'role__status' + (/past|former/i.test(x.status) ? ' is-past' : ''), text: x.status }) : null,
             el('h3', { class: 'role__title', text: x.role }),
             el('p', { class: 'role__org', text: x.organisation }),
-            roleDates(x, presentLabel) ? el('p', { class: 'role__dates' }, [icon('calendar'), roleDates(x, presentLabel)]) : null,
+            (roleDates(x, presentLabel) || x.location) ? el('p', { class: 'role__meta' }, [
+              roleDates(x, presentLabel) ? el('span', { class: 'role__dates' }, [icon('calendar'), roleDates(x, presentLabel)]) : null,
+              x.location ? el('span', { class: 'role__place' }, [icon('pin'), x.location]) : null
+            ]) : null,
             (x.context || x.period) ? el('p', { class: 'role__context', text: [x.context, x.period].filter(Boolean).join(' · ') }) : null
           ])
         ]),
@@ -288,14 +299,52 @@
     }));
   }
 
+  /* ---------- File buttons: one button per file or link, shown only when one is added ---------- */
+  function fileName(url) {
+    try { return decodeURIComponent(url.split(/[?#]/)[0].split('/').pop()) || 'File'; } catch (e) { return 'File'; }
+  }
+
+  /** image: opens in the viewer · pdf / link: new tab · office and other files: download */
+  function fileKind(url) {
+    var path = url.split(/[?#]/)[0].toLowerCase();
+    if (/\.(png|jpe?g|gif|webp|avif|svg)$/.test(path)) return 'image';
+    if (/\.pdf$/.test(path)) return 'pdf';
+    if (/\.(xlsx?|xlsm|csv|docx?|pptx?|zip|ipynb|pbix|twbx|dwg|py|sql)$/.test(path)) return 'download';
+    return 'link';
+  }
+
+  function fileButtons(files, context) {
+    var list = shown(files).map(function (f) { return { f: f, url: safeUrl(f.file) || safeUrl(f.link) }; })
+      .filter(function (x) { return x.url; });
+    if (!list.length) return null;
+    return el('div', { class: 'file-btns' }, list.map(function (x) {
+      var label = x.f.label || fileName(x.url), kind = fileKind(x.url);
+      if (kind === 'image') {
+        var button = el('button', { class: 'file-btn', type: 'button' }, [icon('image'), label]);
+        button.addEventListener('click', function () {
+          openLightbox([{ kind: 'image', image: x.url, alt: label, title: label, meta: context }], 0);
+        });
+        return button;
+      }
+      var attrs = { class: 'file-btn', href: x.url };
+      if (kind === 'download') attrs.download = true;
+      else { attrs.target = '_blank'; attrs.rel = 'noopener'; }
+      return el('a', attrs, [
+        icon(kind === 'pdf' ? 'file' : kind === 'download' ? 'download' : 'external'), label,
+        kind === 'download' ? null : el('span', { class: 'visually-hidden', text: ' (opens in a new tab)' })
+      ]);
+    }));
+  }
+
   function renderProjects() {
     fill($('#projects-list'), shown(data.projects.items).map(function (p) {
       var url = safeUrl(p.link);
-      return el('article', { class: 'card card--hover' }, [
+      return el('article', { class: 'card card--hover project' }, [
         el('h3', { text: p.title }),
         el('p', { class: 'card__meta', text: p.type }),
         el('p', { rich: p.description }),
-        url ? el('p', {}, [link({ href: url, text: p.link_label || 'View project' })]) : null
+        url ? el('p', {}, [link({ href: url, text: p.link_label || 'View project' })]) : null,
+        fileButtons(p.files, p.title)
       ]);
     }));
   }
@@ -320,12 +369,27 @@
   function renderSkills() {
     var s = data.skills;
     fill($('#skills-list'), shown(s.groups).map(function (g) {
-      return el('div', {}, [
-        el('h3', { text: g.title }),
-        el('ul', { class: 'chips' }, shown(g.items).map(function (item) {
-          return el('li', { class: 'chip' }, [item.name,
-            item.learning ? el('span', { class: 'chip__tag', text: s.learning_label || 'learning' }) : null]);
-        }))
+      var items = shown(g.items);
+      var samples = items.map(function (item) { return { item: item, buttons: fileButtons(item.files, item.name) }; })
+        .filter(function (x) { return x.buttons; });
+      return el('article', { class: 'skill-group' }, [
+        el('header', { class: 'skill-group__head' }, [
+          el('span', { class: 'skill-group__icon', 'aria-hidden': 'true' }, [icon(g.icon || 'layers')]),
+          el('h3', { text: g.title }),
+          el('span', { class: 'skill-group__count', text: plural(items.length, 'skill') })
+        ]),
+        el('ul', { class: 'chips' }, items.map(function (item) {
+          var hasFiles = samples.some(function (x) { return x.item === item; });
+          return el('li', { class: 'chip' + (hasFiles ? ' chip--files' : '') }, [
+            hasFiles ? icon('file') : null, item.name,
+            item.learning ? el('span', { class: 'chip__tag', text: s.learning_label || 'learning' }) : null
+          ]);
+        })),
+        samples.length ? el('div', { class: 'skill-files' }, [
+          el('p', { class: 'eyebrow', text: s.files_label || 'Work samples' })
+        ].concat(samples.map(function (x) {
+          return el('div', { class: 'skill-files__row' }, [el('p', { class: 'skill-files__name', text: x.item.name }), x.buttons]);
+        }))) : null
       ]);
     }));
     var ai = s.ai || {}, box = $('#skills-ai'), gh = safeUrl(ai.github_url);
@@ -705,7 +769,7 @@
   function initMotion() {
     if (reduceMotion || !('IntersectionObserver' in window)) return;
 
-    var targets = $$('.section__head, .card, .rows > li, .role, .design, .skills > div, .prose, .gallery > li, .form, .contact__direct, #about-education, #about-languages, .research .block-title');
+    var targets = $$('.section__head, .card, .rows > li, .role, .design, .skill-group, .prose, .gallery > li, .form, .contact__direct, #about-education, #about-languages, .research .block-title');
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
