@@ -1,81 +1,87 @@
 {
   "items": [
     {
-      "role": "Campus Hero",
-      "organisation": "Programming Hero",
-      "context": "Dhaka-based programming education platform.",
       "period": "",
-      "status": "Current",
       "bullets_label": "What I do",
+      "logo": "/assets/uploads/whatsapp-image-2026-12-10-at-3.22.05-pm.jpeg",
+      "context": "Dhaka-based programming education platform.",
       "bullets": [
         "Selected to represent its learning programmes at SUST.",
         "Promote courses and community activities and build an active learner network.",
         "Relay student questions and feedback to the team."
       ],
-      "visible": true
+      "visible": true,
+      "status": "Current",
+      "role": "Campus Hero",
+      "organisation": "Programming Hero"
     },
     {
-      "role": "Campus Ambassador",
-      "organisation": "Genius Park One Education Solution",
-      "context": "Study-abroad consultancy.",
       "period": "",
-      "status": "Current",
       "bullets_label": "What I do",
+      "logo": "/assets/uploads/whatsapp-image-2026-12-10-at-3.23.00-pm.jpeg",
+      "context": "Study-abroad consultancy.",
       "bullets": [
         "Connect SUST students with study-abroad guidance and grow campus visibility."
       ],
-      "visible": true
+      "visible": true,
+      "status": "Current",
+      "role": "Campus Ambassador",
+      "organisation": "Genius Park One Education Solution"
     },
     {
-      "role": "Campus Ambassador",
-      "organisation": "IEOM Society AUST Student Chapter",
-      "context": "InnovaTrix 2.0: business case, CAD and start-up/idea competitions.",
       "period": "",
-      "status": "Current",
       "bullets_label": "What I do",
+      "logo": "/assets/uploads/whatsapp-image-2026-12-10-at-3.24.27-pm.jpeg",
+      "context": "InnovaTrix 2.0: business case, CAD and start-up/idea competitions.",
       "bullets": [
         "Encourage students to put their skills to work in national-level competitions.",
         "Manage registration and student outreach for national-level competitions."
       ],
-      "visible": true
+      "visible": true,
+      "status": "Past",
+      "role": "Campus Ambassador",
+      "organisation": "IEOM Society AUST Student Chapter"
     },
     {
-      "role": "Campus Ambassador",
-      "organisation": "Bangla Innovator",
-      "context": "Innovation Olympiad, National Olympiad and Business Start-up Competition.",
       "period": "",
-      "status": "Current",
       "bullets_label": "What I do",
+      "logo": "/assets/uploads/whatsapp-image-2026-12-10-at-3.25.25-pm.jpeg",
+      "context": "Innovation Olympiad, National Olympiad and Business Start-up Competition.",
       "bullets": [
         "Manage registration and student outreach for national-level competitions."
       ],
-      "visible": true
+      "visible": true,
+      "status": "Past",
+      "role": "Campus Ambassador",
+      "organisation": "Bangla Innovator"
     },
     {
-      "role": "Founding Ambassador",
-      "organisation": "Jaatra",
-      "context": "Dhaka's first transit application.",
       "period": "",
-      "status": "Current",
       "bullets_label": "What I do",
+      "logo": "/assets/uploads/whatsapp-image-2026-12-10-at-3.26.34-pm.jpeg",
+      "context": "Dhaka's first transit application.",
       "bullets": [
         "Lead campus representation for an early-stage start-up, owning product presentation, user adoption and go-to-market outreach at SUST.",
         "Run demonstrations and awareness campaigns that bring in new installs and active users.",
         "Coordinate campus marketing with the central team and pass user feedback into product positioning."
       ],
-      "visible": true
+      "visible": true,
+      "status": "Past",
+      "role": "Founding Ambassador",
+      "organisation": "Jaatra"
     },
     {
-      "role": "Campus Executive, SUST Team",
-      "organisation": "ILC Season 2",
-      "context": "",
       "period": "",
-      "status": "Past",
       "bullets_label": "What I did",
+      "logo": "/assets/uploads/whatsapp-image-2026-12-10-at-3.28.59-pm.jpeg",
+      "context": "",
       "bullets": [
         "Led campus recruitment and designed the outreach strategy with structured delegation."
       ],
-      "visible": true
+      "visible": true,
+      "status": "Past",
+      "role": "Campus Executive, SUST Team",
+      "organisation": "ILC Season 2"
     }
   ]
 }
