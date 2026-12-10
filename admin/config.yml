@@ -153,6 +153,7 @@ collections:
         label: "Campus Impact (roles)"
         file: content/experience.json
         fields:
+          - { label: "Word for an ongoing role", name: present_label, widget: string, required: false, default: "Present" }
           - label: "Roles"
             name: items
             widget: list
@@ -162,8 +163,12 @@ collections:
               - { label: "Organisation", name: organisation, widget: string }
               - { label: "Logo", name: logo, widget: image, required: false, hint: "The organisation's logo, shown beside the role. Square PNG with a transparent or white background works best, about 200 x 200 px." }
               - { label: "One-line context", name: context, widget: string, required: false }
-              - { label: "Period", name: period, widget: string, required: false, hint: "For example: 2025 to present. Leave empty to show nothing." }
-              - { label: "Status tag", name: status, widget: select, required: false, options: ["Current", "Past"], hint: "Shown above the role title. Leave empty to show no tag." }
+              - { label: "Status tag", name: status, widget: select, required: false, options: ["Current", "Past"], hint: "Shown above the role title. 'Current' also makes the dates end in 'Present'." }
+              - { label: "Start month", name: start_month, widget: select, required: false, options: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] }
+              - { label: "Start year", name: start_year, widget: select, required: false, options: ["2030", "2029", "2028", "2027", "2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015"], hint: "The dates show only once a start year is chosen." }
+              - { label: "End month", name: end_month, widget: select, required: false, options: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], hint: "Leave the end empty for a current role: it shows 'Present'." }
+              - { label: "End year", name: end_year, widget: select, required: false, options: ["2030", "2029", "2028", "2027", "2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015"] }
+              - { label: "Period (free text)", name: period, widget: string, required: false, hint: "Only if the date fields above do not fit, for example 'Season 2'. Usually leave empty." }
               - { label: "Bullets heading", name: bullets_label, widget: string, default: "What I do" }
               - label: "Bullets"
                 name: bullets
