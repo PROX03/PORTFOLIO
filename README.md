@@ -124,6 +124,16 @@ and paste the link. They still play inside your portfolio.
 - A very short MP4 (under 10 MB) can be uploaded directly in **Or upload a short clip**.
 - A design can be video only: the cover image is optional.
 
+## Add start and end dates to your roles
+
+1. In `/admin` open **Roles, case studies, projects → Campus Impact (roles)** and open a role.
+2. Pick **Start month** and **Start year**.
+3. If you still hold the role, set **Status tag** to **Current** and leave the end empty:
+   the site shows "January 2025 – Present · 1 year 11 months", and the length updates by itself.
+4. If the role has ended, set **Status tag** to **Past** and pick **End month** and **End year**:
+   the site shows "March 2024 – August 2024 · 6 months".
+5. Publish. Dates appear under the organisation name; a role without a start year shows no dates.
+
 ## Add logos to your Campus Impact roles
 
 1. Save each organisation's logo as a **square PNG**, about 200 x 200 px, ideally with a transparent

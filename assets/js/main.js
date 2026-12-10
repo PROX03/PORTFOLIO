@@ -97,6 +97,7 @@
     arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
     play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
   };
   function icon(name) {
@@ -211,7 +212,38 @@
     ])] : []);
   }
 
+  /* ---------- Role dates, written in words: "January 2025 – Present · 1 year 11 months" ---------- */
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December'];
+
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+  /** Length of a role in words, counting both the first and the last month. */
+  function durationInWords(months) {
+    var years = Math.floor(months / 12), rest = months % 12;
+    return [years ? plural(years, 'year') : '', rest ? plural(rest, 'month') : ''].filter(Boolean).join(' ');
+  }
+
+  /** Start and end of a role. A role whose status is "Current" runs to the present day. */
+  function roleDates(x, presentLabel) {
+    var startYear = parseInt(x.start_year, 10);
+    if (!startYear) return '';
+    var startMonth = MONTHS.indexOf(x.start_month || '');
+    var current = /current/i.test(x.status || '');
+    var endYear = parseInt(x.end_year, 10), endMonth = MONTHS.indexOf(x.end_month || '');
+    var start = (startMonth >= 0 ? MONTHS[startMonth] + ' ' : '') + startYear;
+    var end = current ? presentLabel : (endYear ? (endMonth >= 0 ? MONTHS[endMonth] + ' ' : '') + endYear : '');
+    var text = end && end !== start ? start + ' – ' + end : start;
+    if (current) { var now = new Date(); endYear = now.getFullYear(); endMonth = now.getMonth(); }
+    if (startMonth >= 0 && endYear && endMonth >= 0) {
+      var months = (endYear - startYear) * 12 + (endMonth - startMonth) + 1;
+      if (months > 0) text += ' · ' + durationInWords(months);
+    }
+    return text;
+  }
+
   function renderExperience() {
+    var presentLabel = data.experience.present_label || 'Present';
     fill($('#impact-list'), shown(data.experience.items).map(function (x, i) {
       var number = (i < 9 ? '0' : '') + (i + 1);
       var bullets = shown(x.bullets);
@@ -226,6 +258,7 @@
             x.status ? el('span', { class: 'role__status' + (/past|former/i.test(x.status) ? ' is-past' : ''), text: x.status }) : null,
             el('h3', { class: 'role__title', text: x.role }),
             el('p', { class: 'role__org', text: x.organisation }),
+            roleDates(x, presentLabel) ? el('p', { class: 'role__dates' }, [icon('calendar'), roleDates(x, presentLabel)]) : null,
             (x.context || x.period) ? el('p', { class: 'role__context', text: [x.context, x.period].filter(Boolean).join(' · ') }) : null
           ])
         ]),
