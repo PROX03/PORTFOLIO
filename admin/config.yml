@@ -162,6 +162,7 @@ collections:
               - { label: "Role", name: role, widget: string }
               - { label: "Organisation", name: organisation, widget: string }
               - { label: "Logo", name: logo, widget: image, required: false, hint: "The organisation's logo, shown beside the role. Square PNG with a transparent or white background works best, about 200 x 200 px." }
+              - { label: "Location", name: location, widget: string, required: false, hint: "Where you do the role, for example: SUST, Sylhet · or · Remote · or · Dhaka (hybrid)." }
               - { label: "One-line context", name: context, widget: string, required: false }
               - { label: "Status tag", name: status, widget: select, required: false, options: ["Current", "Past"], hint: "Shown above the role title. 'Current' also makes the dates end in 'Present'." }
               - { label: "Start month", name: start_month, widget: select, required: false, options: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] }
@@ -257,6 +258,19 @@ collections:
               - { label: "Description", name: description, widget: text }
               - { label: "Link", name: link, widget: string, required: false }
               - { label: "Link text", name: link_label, widget: string, required: false }
+              # Files and links (&files): one button on the site per entry
+              - &files
+                label: "Files and links"
+                name: files
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                hint: "Each entry becomes one button. Images open in a viewer, PDFs and links open in a new tab, Excel, Word and other files download. No entries, no buttons."
+                fields:
+                  - { label: "Button text", name: label, widget: string, hint: "For example: View sales dashboard" }
+                  - { label: "File", name: file, widget: file, required: false, hint: "Upload an image, PDF, Excel or other file (keep it under 10 MB)." }
+                  - { label: "Or a link", name: link, widget: string, required: false, hint: "A Power BI, Tableau, Google Drive or GitHub link, starting with https://. Used when no file is uploaded." }
+                  - *visible
               - *visible
 
       - name: competitions
@@ -280,12 +294,14 @@ collections:
         file: content/skills.json
         fields:
           - { label: "'Learning' tag text", name: learning_label, widget: string }
+          - { label: "Heading above work samples", name: files_label, widget: string, required: false, default: "Work samples" }
           - label: "Skill groups"
             name: groups
             widget: list
             summary: "{{fields.title}}"
             fields:
               - { label: "Group title", name: title, widget: string }
+              - { label: "Group icon", name: icon, widget: select, required: false, default: "layers", options: [{ label: "People (leadership)", value: "users" }, { label: "Presentation board", value: "presentation" }, { label: "Bar chart (data)", value: "chart" }, { label: "Gear (operations)", value: "cog" }, { label: "Sparkles (AI)", value: "sparkles" }, { label: "Layers (general)", value: "layers" }, { label: "Document", value: "file" }] }
               - label: "Skills"
                 name: items
                 widget: list
@@ -293,6 +309,7 @@ collections:
                 fields:
                   - { label: "Skill", name: name, widget: string }
                   - { label: "Still learning", name: learning, widget: boolean, default: false, required: false }
+                  - *files
                   - *visible
               - *visible
           - label: "How I work with AI"
