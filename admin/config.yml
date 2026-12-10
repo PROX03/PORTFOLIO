@@ -127,6 +127,19 @@ collections:
             fields:
               - { label: "Interest", name: title, widget: string }
               - { label: "Detail", name: detail, widget: text, required: false }
+              # Files and links (&files): one button on the site per entry
+              - &files
+                label: "Files and links"
+                name: files
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                hint: "Each entry becomes one button. Images open in a viewer, PDFs and links open in a new tab, Excel, Word and other files download. No entries, no buttons."
+                fields:
+                  - { label: "Button text", name: label, widget: string, hint: "For example: View sales dashboard" }
+                  - { label: "File", name: file, widget: file, required: false, hint: "Upload an image, PDF, Excel or other file (keep it under 10 MB)." }
+                  - { label: "Or a link", name: link, widget: string, required: false, hint: "A Power BI, Tableau, Google Drive or GitHub link, starting with https://. Used when no file is uploaded." }
+                  - *visible
               - *visible
 
       - name: education
@@ -143,6 +156,7 @@ collections:
               - { label: "Institution", name: institution, widget: string }
               - { label: "Year or period", name: period, widget: string, required: false }
               - { label: "Detail (GPA, scholarship)", name: detail, widget: string, required: false }
+              - *files
               - *visible
 
   # ------------------------------------------------------------------ Work
@@ -175,6 +189,7 @@ collections:
                 name: bullets
                 widget: list
                 field: { label: "Bullet", name: text, widget: text }
+              - *files
               - *visible
 
       - name: case_studies
@@ -242,6 +257,7 @@ collections:
                   - { label: "File", name: file, widget: file }
                   - *visible
               - { label: "Note to self (not shown on the site)", name: editor_note, widget: text, required: false }
+              - *files
               - *visible
 
       - name: projects
@@ -258,19 +274,7 @@ collections:
               - { label: "Description", name: description, widget: text }
               - { label: "Link", name: link, widget: string, required: false }
               - { label: "Link text", name: link_label, widget: string, required: false }
-              # Files and links (&files): one button on the site per entry
-              - &files
-                label: "Files and links"
-                name: files
-                widget: list
-                required: false
-                summary: "{{fields.label}}"
-                hint: "Each entry becomes one button. Images open in a viewer, PDFs and links open in a new tab, Excel, Word and other files download. No entries, no buttons."
-                fields:
-                  - { label: "Button text", name: label, widget: string, hint: "For example: View sales dashboard" }
-                  - { label: "File", name: file, widget: file, required: false, hint: "Upload an image, PDF, Excel or other file (keep it under 10 MB)." }
-                  - { label: "Or a link", name: link, widget: string, required: false, hint: "A Power BI, Tableau, Google Drive or GitHub link, starting with https://. Used when no file is uploaded." }
-                  - *visible
+              - *files
               - *visible
 
       - name: competitions
@@ -287,6 +291,7 @@ collections:
               - { label: "Organiser", name: organiser, widget: string, required: false }
               - { label: "Result or role", name: result, widget: string }
               - { label: "Linked case study ID", name: case_id, widget: string, required: false, hint: "Optional. Type the Short ID of a case study (excelmania, elevate, dacoit-of-excellence, ipesphere) to link to its pop-up." }
+              - *files
               - *visible
 
       - name: skills
@@ -337,6 +342,7 @@ collections:
               - { label: "Role", name: role, widget: string }
               - { label: "Organisation", name: organisation, widget: string, hint: "Wrap words in **two asterisks** to show them in bold." }
               - { label: "Description", name: description, widget: text, required: false }
+              - *files
               - *visible
           - { label: "Interests title", name: interests_title, widget: string }
           - { label: "Interests", name: interests, widget: text, required: false }
@@ -401,6 +407,7 @@ collections:
               - { label: "Case-file button text", name: file_label, widget: string, required: false }
               - { label: "Link", name: link, widget: string, required: false, hint: "For example a Behance, Canva or Google Drive link. Must start with https://" }
               - { label: "Link button text", name: link_label, widget: string, required: false }
+              - *files
               - *visible
 
       - name: certificates

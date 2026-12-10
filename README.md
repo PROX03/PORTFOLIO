@@ -139,13 +139,13 @@ and paste the link. They still play inside your portfolio.
 Open the role in **Campus Impact (roles)** and type it in **Location**, for example "SUST, Sylhet",
 "Remote" or "Dhaka (hybrid)". It shows next to the dates with a pin icon.
 
-## Show your work under a skill or a project (file buttons)
+## File buttons: show your work in any section
 
 Every file or link you add becomes one button. With no files, no button shows.
 
-1. Skills: open **Roles, case studies, projects → Skills**, open the group (for example
-   *Data & Analytics*), then the skill (for example *MS Excel*).
-   Projects: open **Projects**, then the project.
+1. Open the item you want to attach work to. **Files and links** is on every item in:
+   Campus Impact (roles), Case studies, Design work, Projects, Skills (inside each skill),
+   Competitions, Extracurricular, Education and Research interests.
 2. Under **Files and links** click **Add files and links**.
 3. Type the **Button text**, for example "View sales dashboard".
 4. Either upload a **File** (image, PDF, Excel…, under 10 MB) or paste **Or a link**

@@ -198,7 +198,8 @@
         return el('li', {}, [
           el('strong', { text: e.qualification }),
           el('span', { text: [e.institution, e.period].filter(Boolean).join(' · ') }),
-          e.detail ? el('span', { rich: e.detail }) : null
+          e.detail ? el('span', { rich: e.detail }) : null,
+          fileButtons(e.files, e.qualification)
         ]);
       }))
     ] : []);
@@ -215,7 +216,7 @@
     fill($('#about-research'), research.length ? [el('div', { class: 'research' }, [
       el('h3', { class: 'block-title', text: data.research.title || 'Research interests' }),
       el('ul', { class: 'research__grid' }, research.map(function (r) {
-        return el('li', { class: 'card' }, [el('strong', { text: r.title }), r.detail ? el('p', { rich: r.detail }) : null]);
+        return el('li', { class: 'card' }, [el('strong', { text: r.title }), r.detail ? el('p', { rich: r.detail }) : null, fileButtons(r.files, r.title)]);
       }))
     ])] : []);
   }
@@ -255,6 +256,7 @@
     fill($('#impact-list'), shown(data.experience.items).map(function (x, i) {
       var number = (i < 9 ? '0' : '') + (i + 1);
       var bullets = shown(x.bullets);
+      var roleFiles = fileButtons(x.files, x.role + (x.organisation ? ', ' + x.organisation : ''));
       return el('li', { class: 'role' }, [
         el('span', { class: 'role__num', 'aria-hidden': 'true', text: number }),
         el('div', { class: 'role__head' + (safeUrl(x.logo) ? ' has-logo' : '') }, [
@@ -273,9 +275,10 @@
             (x.context || x.period) ? el('p', { class: 'role__context', text: [x.context, x.period].filter(Boolean).join(' · ') }) : null
           ])
         ]),
-        bullets.length ? el('div', { class: 'role__body' }, [
-          el('p', { class: 'eyebrow', text: x.bullets_label || 'What I do' }),
-          el('ul', { class: 'bullets' }, bullets.map(function (b) { return el('li', { rich: b }); }))
+        (bullets.length || roleFiles) ? el('div', { class: 'role__body' }, [
+          bullets.length ? el('p', { class: 'eyebrow', text: x.bullets_label || 'What I do' }) : null,
+          bullets.length ? el('ul', { class: 'bullets' }, bullets.map(function (b) { return el('li', { rich: b }); })) : null,
+          roleFiles
         ]) : null
       ]);
     }));
@@ -361,7 +364,8 @@
         hasCase ? el('a', { class: 'rows__link', href: '#case-' + c.case_id }, [
           data.competitions.case_link_label || 'View case study',
           el('span', { class: 'visually-hidden', text: ': ' + c.name })
-        ]) : el('span')
+        ]) : el('span'),
+        fileButtons(c.files, c.name)
       ]);
     }));
   }
@@ -408,7 +412,8 @@
     fill(list, shown(x.items).map(function (item) {
       return el('li', {}, [
         el('span', { class: 'rows__title' }, [item.role, el('span', {}, [', ', rich(item.organisation)])]),
-        el('p', { class: 'rows__text', rich: item.description })
+        el('p', { class: 'rows__text', rich: item.description }),
+        fileButtons(item.files, item.role + ', ' + String(item.organisation || '').replace(/\*\*/g, ''))
       ]);
     }));
     var interests = $('#interests');
@@ -539,7 +544,8 @@
           el('p', { class: 'design__links' }, [
             view,
             file ? el('a', { href: file, download: true }, [icon('download'), item.file_label || labels.file || 'Download case file']) : null
-          ])
+          ]),
+          fileButtons(item.files, item.title)
         ])
       ]);
     }));
@@ -602,11 +608,10 @@
         return el('img', { src: s.image, alt: s.alt || c.title + ' screenshot', width: 1200, height: 675, loading: 'lazy', decoding: 'async' });
       })));
     }
-    if (files.length) {
-      parts.push(el('h3', { text: L.downloads || 'Downloads' }));
-      parts.push(el('div', { class: 'case__downloads' }, files.map(function (d) {
-        return el('a', { class: 'btn btn--outline btn--small', href: d.file, download: true }, [icon('download'), d.label || 'Download']);
-      })));
+    var buttons = fileButtons(files.concat(shown(c.files)), c.title);
+    if (buttons) {
+      parts.push(el('h3', { text: L.downloads || 'Files' }));
+      parts.push(buttons);
     }
     return el('article', { class: 'case' }, parts);
   }
@@ -637,7 +642,7 @@
         if (event.target === dialog || event.target.closest('[data-close]')) dialog.close();
       });
       dialog.addEventListener('close', function () {
-        document.documentElement.classList.remove('is-locked');
+        if (!caseDialog.open && !lightbox.open) document.documentElement.classList.remove('is-locked');
         if (dialog === lightbox) stopVideo();
       });
       // keep Tab inside the open panel (wrap from last control to first and back)
