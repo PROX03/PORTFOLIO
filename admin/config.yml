@@ -160,6 +160,7 @@ collections:
             fields:
               - { label: "Role", name: role, widget: string }
               - { label: "Organisation", name: organisation, widget: string }
+              - { label: "Logo", name: logo, widget: image, required: false, hint: "The organisation's logo, shown beside the role. Square PNG with a transparent or white background works best, about 200 x 200 px." }
               - { label: "One-line context", name: context, widget: string, required: false }
               - { label: "Period", name: period, widget: string, required: false, hint: "For example: 2025 to present. Leave empty to show nothing." }
               - { label: "Status tag", name: status, widget: select, required: false, options: ["Current", "Past"], hint: "Shown above the role title. Leave empty to show no tag." }

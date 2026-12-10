@@ -217,11 +217,17 @@
       var bullets = shown(x.bullets);
       return el('li', { class: 'role' }, [
         el('span', { class: 'role__num', 'aria-hidden': 'true', text: number }),
-        el('div', { class: 'role__head' }, [
-          x.status ? el('span', { class: 'role__status' + (/past|former/i.test(x.status) ? ' is-past' : ''), text: x.status }) : null,
-          el('h3', { class: 'role__title', text: x.role }),
-          el('p', { class: 'role__org', text: x.organisation }),
-          (x.context || x.period) ? el('p', { class: 'role__context', text: [x.context, x.period].filter(Boolean).join(' · ') }) : null
+        el('div', { class: 'role__head' + (safeUrl(x.logo) ? ' has-logo' : '') }, [
+          // organisation logo (optional), in a light tile so any logo stays readable in dark mode
+          safeUrl(x.logo) ? el('span', { class: 'role__logo' }, [
+            el('img', { src: x.logo, alt: (x.organisation || x.role) + ' logo', width: 96, height: 96, loading: 'lazy', decoding: 'async' })
+          ]) : null,
+          el('div', { class: 'role__text' }, [
+            x.status ? el('span', { class: 'role__status' + (/past|former/i.test(x.status) ? ' is-past' : ''), text: x.status }) : null,
+            el('h3', { class: 'role__title', text: x.role }),
+            el('p', { class: 'role__org', text: x.organisation }),
+            (x.context || x.period) ? el('p', { class: 'role__context', text: [x.context, x.period].filter(Boolean).join(' · ') }) : null
+          ])
         ]),
         bullets.length ? el('div', { class: 'role__body' }, [
           el('p', { class: 'eyebrow', text: x.bullets_label || 'What I do' }),

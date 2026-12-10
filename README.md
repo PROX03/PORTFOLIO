@@ -124,6 +124,14 @@ and paste the link. They still play inside your portfolio.
 - A very short MP4 (under 10 MB) can be uploaded directly in **Or upload a short clip**.
 - A design can be video only: the cover image is optional.
 
+## Add logos to your Campus Impact roles
+
+1. Save each organisation's logo as a **square PNG**, about 200 x 200 px, ideally with a transparent
+   or white background (from their website, Facebook page or official materials).
+2. In `/admin` open **Roles, case studies, projects → Campus Impact (roles)**.
+3. Open a role, find **Logo**, click **Choose an image** → **Upload** → pick the file → **Choose selected**.
+4. Repeat for the other roles, then **Publish**. Roles without a logo simply show none.
+
 ## Add a file or screenshot to a case study
 
 1. Open **Roles, case studies, projects → Case studies** and expand the case.
