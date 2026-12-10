@@ -368,17 +368,20 @@
 
   function renderSkills() {
     var s = data.skills;
-    fill($('#skills-list'), shown(s.groups).map(function (g) {
+    fill($('#skills-list'), shown(s.groups).map(function (g, i) {
       var items = shown(g.items);
       var samples = items.map(function (item) { return { item: item, buttons: fileButtons(item.files, item.name) }; })
         .filter(function (x) { return x.buttons; });
       return el('article', { class: 'skill-group' }, [
+        el('span', { class: 'skill-group__num', 'aria-hidden': 'true', text: (i < 9 ? '0' : '') + (i + 1) }),
         el('header', { class: 'skill-group__head' }, [
           el('span', { class: 'skill-group__icon', 'aria-hidden': 'true' }, [icon(g.icon || 'layers')]),
-          el('h3', { text: g.title }),
-          el('span', { class: 'skill-group__count', text: plural(items.length, 'skill') })
+          el('div', {}, [
+            el('h3', { text: g.title }),
+            el('span', { class: 'skill-group__count', text: plural(items.length, 'skill') })
+          ])
         ]),
-        el('ul', { class: 'chips' }, items.map(function (item) {
+        el('ul', { class: 'chips chips--skills' }, items.map(function (item) {
           var hasFiles = samples.some(function (x) { return x.item === item; });
           return el('li', { class: 'chip' + (hasFiles ? ' chip--files' : '') }, [
             hasFiles ? icon('file') : null, item.name,
